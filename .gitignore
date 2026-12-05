@@ -1,0 +1,17 @@
+# Dependencies (re-installed with `npm install`, never committed)
+node_modules/
+
+# Generated output (recreated by: node fetch_market_data.js)
+market_data.xlsx
+
+# Logs
+*.log
+npm-debug.log*
+
+# Secrets / local env
+.env
+*.local
+
+# OS / editor junk
+Thumbs.db
+.DS_Store
