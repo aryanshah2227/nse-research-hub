@@ -4,6 +4,9 @@ node_modules/
 # Generated Excel output (recreated by the scripts)
 *.xlsx
 
+# PDFs are deliverables/reference, kept out of the repo
+*.pdf
+
 # Logs
 *.log
 npm-debug.log*
