@@ -6,7 +6,7 @@
 module.exports = {
   // Your watchlist: exact NSE symbols (used by both the price script and the
   // research/announcements script).
-  WATCHLIST: ["RELIANCE", "TCS", "INFY", "HDFCBANK", "ICICIBANK"],
+  WATCHLIST: ["RELIANCE", "TCS", "INFY", "HDFCBANK", "ICICIBANK", "SBIN", "BHARTIARTL"],
 
   // Indices to capture in market_data.xlsx (Yahoo Finance tickers).
   INDICES: [
