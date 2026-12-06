@@ -7,8 +7,11 @@ data from your AI tools in VS Code.
 
 | File | What it does |
 |------|--------------|
+| `config.js` | **Your settings** — watchlist + indices, edited once, used by both scripts. |
 | `fetch_market_data.js` | Fetches near-live indices + your watchlist and writes `market_data.xlsx`. |
-| `market_data.xlsx` | The output file (created/overwritten each run). |
+| `fetch_research.js` | Fetches NSE corporate announcements + research links into `research_data.xlsx`. |
+| `nse_research.ps1` | Helper that fetches NSE announcements via Windows' web client. |
+| `market_data.xlsx`, `research_data.xlsx` | The output files (recreated each run). |
 | `.vscode/mcp.json` | Connects VS Code to NSE's official MCP servers. |
 
 ## 1. Run the data script
@@ -21,12 +24,28 @@ node fetch_market_data.js
 
 It creates `market_data.xlsx` with three sheets: **Info**, **Indices**, **Watchlist**.
 
-**To change what you track:** open `fetch_market_data.js` and edit the two lists
-near the top — `WATCHLIST` (NSE symbols like `RELIANCE`, `SBIN`) and `INDICES`.
+**To change what you track:** open `config.js` and edit the `WATCHLIST` and
+`INDICES` lists (NSE symbols like `RELIANCE`, `SBIN`). Both scripts use them.
 
 > Data comes from Yahoo Finance's free feed (NSE prices, `.NS` suffix). It's
 > near-live — a few minutes delayed — and only moves during market hours
 > (Mon–Fri, 9:15am–3:30pm IST).
+
+## 1b. Build the research pack
+
+```powershell
+node fetch_research.js
+```
+
+Creates `research_data.xlsx` with three sheets:
+- **Announcements** — recent NSE corporate filings for each watchlist stock, each
+  with a direct link to the official PDF.
+- **Resources** — curated links per stock (NSE page, Screener.in for concall
+  transcripts, and searches for investor presentations / annual reports).
+- **Info** — run details (lookback window, counts).
+
+> Announcements come straight from NSE's `corporate-announcements` API. The
+> lookback window is `ANNOUNCEMENT_DAYS` in `config.js` (default 45 days).
 
 ## 2. NSE MCP servers in VS Code
 

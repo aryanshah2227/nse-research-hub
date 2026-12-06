@@ -20,17 +20,8 @@
 const path = require("path");
 const XLSX = require("xlsx");
 
-// ---- YOUR WATCHLIST (plain NSE symbols; ".NS" is added automatically) ----
-const WATCHLIST = ["RELIANCE", "TCS", "INFY", "HDFCBANK", "ICICIBANK"];
-
-// ---- INDICES to capture: { label, ticker } (Yahoo ticker) ----
-const INDICES = [
-  { label: "NIFTY 50", ticker: "^NSEI" },
-  { label: "NIFTY BANK", ticker: "^NSEBANK" },
-  { label: "NIFTY IT", ticker: "^CNXIT" },
-  { label: "NIFTY MIDCAP 50", ticker: "^NSEMDCP50" },
-  { label: "INDIA VIX", ticker: "^INDIAVIX" },
-];
+// Watchlist + indices come from config.js (edit them there, once).
+const { WATCHLIST, INDICES } = require("./config");
 
 const OUT_FILE = path.join(__dirname, "market_data.xlsx");
 const HEADERS = { "User-Agent": "Mozilla/5.0" };

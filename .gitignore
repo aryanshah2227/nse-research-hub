@@ -1,8 +1,8 @@
 # Dependencies (re-installed with `npm install`, never committed)
 node_modules/
 
-# Generated output (recreated by: node fetch_market_data.js)
-market_data.xlsx
+# Generated Excel output (recreated by the scripts)
+*.xlsx
 
 # Logs
 *.log

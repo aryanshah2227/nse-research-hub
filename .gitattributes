@@ -1,0 +1,9 @@
+# Treat these as binary so Git never rewrites their line endings.
+*.pdf  binary
+*.xlsx binary
+
+# Normalize line endings for text source files.
+*.js   text
+*.ps1  text
+*.json text
+*.md   text
